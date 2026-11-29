@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <style>
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Castoro&family=Noto+Sans:wght@400;700&family=Open+Sans:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
@@ -100,6 +100,16 @@
                   <span>Post</span>
                 </a>
               </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2610.02208"
+                  class="external-link button is-normal is-rounded is-followup" target="_blank">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>Sphere Encoder 2</span>
+                  <span class="new-badge">New</span>
+                </a>
+              </span>
             </div>
           </div>
         </div>
@@ -112,7 +122,7 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-full">
           <div class="video-container framed-video-container sphere-uniform-video-wrap">
-            <video poster="" autoplay playsinline muted loop class="sphere-uniform-video sphere-uniform-video-inset">
+            <video poster="" autoplay playsinline muted loop class="sphere-uniform-video">
               <source type="video/webm" src="static/sphere/randp_ball_spin_all.webm" />
             </video>
           </div>
@@ -161,7 +171,8 @@
               solely through image reconstruction losses, the model generates an image by simply decoding a random point
               on the sphere. Our architecture naturally supports conditional generation, and looping the encoder/decoder
               a few times can further enhance image quality. Across several datasets, the sphere encoder approach yields
-              performance competitive with state of the art diffusions, but with a small fraction of the inference cost.
+              performance competitive with state-of-the-art diffusion models, but with a small fraction of the inference
+              cost.
             </p>
           </div>
         </div>
@@ -176,7 +187,7 @@
       <div class="columns is-centered has-text-centered">
         <h2 class="title is-3 mb-8">One-step or Few-step Generation</h2>
       </div>
-      <div id="results-carousel" class="carousel results-carousel">
+      <div id="teaser-carousel" class="carousel results-carousel">
         <div class="item">
           <div class="is-flex is-flex-direction-column is-align-items-center is-justify-content-center"
             style="height: 100%;">
@@ -232,8 +243,8 @@
         <div class="column is-four-fifths has-text-centered">
           <br>
           <p class="content has-text-justified">
-            Sphere Encoder, trained entirely from scratch, can generate sharp and high-fidelity images with fewer
-            than 4 steps.
+            Sphere Encoder, trained entirely from scratch, can generate sharp and high-fidelity images in 4 or fewer
+            steps.
           </p>
         </div>
       </div>
@@ -281,7 +292,8 @@
 
       <div class="columns is-centered">
         <div class="column is-four-fifths has-text-centered">
-          <img src="static/sphere/rsp.jpg" alt="conditional manipulation" class="framed-feature-image mobile-full-image"
+          <img src="static/sphere/rsp.jpg"
+            alt="Reconstructions and prior/posterior samples from FLUX.2, FLUX.1, SD-VAE, and Sphere Encoder" class="framed-feature-image mobile-full-image"
             style="max-width: 100%; width: 60%; margin: 0 auto 20px; display: block;" />
           <div class="has-text-justified">
             <p class="is-size-7 has-text-grey mb-5">
@@ -321,6 +333,8 @@
 
           </div>
         </div>
+      </div>
+    </div>
   </section>
 
   <br>
@@ -333,7 +347,7 @@
 
       <div align="center" style="margin-top:0px; margin-bottom:0px;">
         <div class="container">
-          <div id="results-carousel" class="carousel results-carousel">
+          <div id="interpolation-carousel" class="carousel results-carousel">
 
             <div class="item item-toby">
               <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
@@ -373,12 +387,13 @@
         <div class="column is-four-fifths">
           <div class="content has-text-justified">
             <p> As we move through learned latent space, our model exhibits <strong>fast/sudden transitions</strong>
-              between image classes rather than producing ``hybrid'' images that unrealistically merge properties of
-              difference object types. For example, starting with the bottom-left image of a cheetah, we observe a
+              between image classes rather than producing &ldquo;hybrid&rdquo; images that unrealistically merge
+              properties of different object types. For example, in the Animal-Faces grid (first figure above),
+              starting with the bottom-left image of a cheetah, we observe a
               sudden transition from cheetah to cat as we move vertically, and from cheetah to dog as we move
               horizontally. The model does not linger in a half-cheetah/half-dog state that is absent in the
               training data.
-              These fast-transitions are necessary for a model to reliably convert random samples from the sphere
+              These fast transitions are necessary for a model to reliably convert random samples from the sphere
               into
               realistic images, as it makes the probability of observing a hybrid image small. </p>
             <p>
@@ -389,6 +404,7 @@
           </div>
         </div>
       </div>
+    </div>
   </section>
 
   <br>
@@ -482,7 +498,7 @@
       <div class="columns is-centered">
         <div class="column is-full" style="width: 100%; overflow: hidden;">
 
-          <div id="results-carousel" class="carousel results-carousel">
+          <div id="uncurated-carousel" class="carousel results-carousel">
 
             <div class="item">
               <div class="is-flex is-flex-direction-column is-align-items-center is-justify-content-center"
@@ -600,10 +616,10 @@
     </div>
   </section>
 
-  <section class="section" id="BibTeX">
+  <section class="section" id="acknowledgements">
     <div class="container is-max-desktop content">
       <div class="bibtex-header">
-        <h2 class="title">Acknowledgements</h2>
+        <h2 class="title is-3">Acknowledgements</h2>
       </div>
       <p class="content has-text-justified">
         We would like to thank
@@ -622,7 +638,7 @@
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <div class="bibtex-header">
-        <h2 class="title">BibTeX</h2>
+        <h2 class="title is-3">BibTeX</h2>
         <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
           <i class="fas fa-copy"></i>
           <span class="copy-text">Copy</span>
