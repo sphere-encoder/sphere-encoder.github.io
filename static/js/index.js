@@ -32,6 +32,7 @@ document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
         const dropdown = document.getElementById('moreWorksDropdown');
         const button = document.querySelector('.more-works-btn');
+        if (!dropdown || !button) return;
         dropdown.classList.remove('show');
         button.classList.remove('active');
     }
@@ -84,6 +85,7 @@ function scrollToTop() {
 // Show/hide scroll to top button
 window.addEventListener('scroll', function () {
     const scrollButton = document.querySelector('.scroll-to-top');
+    if (!scrollButton) return;
     if (window.pageYOffset > 300) {
         scrollButton.classList.add('visible');
     } else {
@@ -117,6 +119,28 @@ function setupVideoCarouselAutoplay() {
 
     carouselVideos.forEach(video => {
         observer.observe(video);
+    });
+}
+
+// Some browsers freeze on the last frame of a looping WebM instead of
+// wrapping around. Restart looping videos ourselves if that happens.
+function keepVideosLooping() {
+    document.querySelectorAll('video[loop]').forEach(video => {
+        const restart = () => {
+            video.currentTime = 0;
+            const p = video.play();
+            if (p) p.catch(() => {});
+        };
+
+        video.addEventListener('ended', restart);
+
+        let lastTime = -1;
+        setInterval(() => {
+            if (!video.duration || video.seeking) return;
+            const atEnd = video.currentTime >= video.duration - 0.1;
+            if (video.ended || (atEnd && video.currentTime === lastTime)) restart();
+            lastTime = video.currentTime;
+        }, 500);
     });
 }
 
@@ -186,5 +210,7 @@ $(document).ready(function () {
 
     // Setup video autoplay for carousel
     setupVideoCarouselAutoplay();
+
+    keepVideosLooping();
 
 })
