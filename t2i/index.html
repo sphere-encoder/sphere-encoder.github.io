@@ -4,13 +4,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sphere Encoders for One-Step Text-to-Image Generation: a text-to-image model trained from scratch that generates and edits images in one forward pass.">
+  <meta name="description"
+    content="Sphere Encoders for One-Step Text-to-Image Generation: a text-to-image model trained from scratch that generates and edits images in one forward pass.">
   <title>Sphere Encoders for One-Step Text-to-Image Generation</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231b1a17'/%3E%3Cpath d='M5 18c5 4 17 4 22 0' fill='none' stroke='%23faf8f4' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231b1a17'/%3E%3Cpath d='M5 18c5 4 17 4 22 0' fill='none' stroke='%23faf8f4' stroke-width='1.6'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="./static/css/site.css">
 </head>
 
@@ -23,18 +27,27 @@
 
         <div class="meta">
           <p class="authors">
-            <span class="au"><a href="https://ruchitrawal.github.io/" target="_blank" rel="noopener">Ruchit Rawal</a><sup>1*&dagger;</sup></span>
-            <span class="au"><a href="https://kmnp.github.io/" target="_blank" rel="noopener">Menglin Jia</a><sup>2*</sup></span>
-            <span class="au"><a href="https://kaiyuyue.com/" target="_blank" rel="noopener">Kaiyu Yue</a><sup>1</sup></span>
-            <span class="au"><a href="https://www.cs.umd.edu/~tomg/" target="_blank" rel="noopener">Tom Goldstein</a><sup>1</sup></span>
+            <span class="au"><a href="https://ruchitrawal.github.io/" target="_blank" rel="noopener">Ruchit
+                Rawal</a><sup>1*&dagger;</sup></span>
+            <span class="au"><a href="https://kmnp.github.io/" target="_blank" rel="noopener">Menglin
+                Jia</a><sup>2*</sup></span>
+            <span class="au"><a href="https://kaiyuyue.com/" target="_blank" rel="noopener">Kaiyu
+                Yue</a><sup>1</sup></span>
+            <span class="au"><a href="https://www.cs.umd.edu/~tomg/" target="_blank" rel="noopener">Tom
+                Goldstein</a><sup>1</sup></span>
           </p>
           <p class="affils"><span><sup>1</sup>University of Maryland</span> <span><sup>2</sup>Meta</span></p>
-          <p class="footnote"><span><sup>*</sup>Equal contribution</span> <span><sup>&dagger;</sup>Work done at Meta</span></p>
-            <ul class="links">
-              <li><a href="https://arxiv.org/abs/2612.06311" target="_blank" rel="noopener">Paper <span aria-hidden="true">&nearr;</span></a></li>
-              <li><span class="soon">Code <span>(coming soon)</span></span></li>
-              <li><a href="https://huggingface.co/tomg-group-umd/sphere-t2i" target="_blank" rel="noopener">Hugging Face <span aria-hidden="true">&nearr;</span></a></li>
-            </ul>
+          <p class="footnote"><span><sup>*</sup>Equal contribution</span> <span><sup>&dagger;</sup>Work done at
+              Meta</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/abs/2612.06311" target="_blank" rel="noopener">Paper <span
+                  aria-hidden="true">&nearr;</span></a></li>
+            <li><a href="https://www.alphaxiv.org/abs/2612.06311" target="_blank" rel="noopener">alphaXiv <span
+                  aria-hidden="true">&nearr;</span></a></li>
+            <li><span class="soon">Code <span>(coming soon)</span></span></li>
+            <li><a href="https://huggingface.co/tomg-group-umd/sphere-t2i" target="_blank" rel="noopener">Hugging Face
+                <span aria-hidden="true">&nearr;</span></a></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -54,386 +67,508 @@
     <div class="wrap">
       <div class="erow" id="erow">
         <a class="ehead g1 eyebrow" href="#editing">Zero-shot subject editing</a>
-        <figure class="etile" data-group="subject"><figcaption>Input</figcaption><div class="eimg"><img src="static/img/edit/lamb-input.jpg" data-full="static/img/edit/lamb-input-selected.jpg" alt="Input: a lamb in a meadow, the lamb selected"><img src="static/img/edit/lamb-subject.png" alt=""></div></figure>
-        <figure class="etile" data-group="subject"><figcaption>Delete</figcaption><div class="eimg"><img src="static/img/edit/lamb-delete.jpg" alt="Delete: the lamb removed"></div></figure>
-        <figure class="etile" data-group="subject"><figcaption>New background</figcaption><div class="eimg"><img src="static/img/edit/lamb-bg-rocky-coast.jpg" alt="New background: the lamb on a rocky coast"></div></figure>
+        <figure class="etile" data-group="subject">
+          <figcaption>Input</figcaption>
+          <div class="eimg"><img src="static/img/edit/lamb-input.jpg"
+              data-full="static/img/edit/lamb-input-selected.jpg"
+              alt="Input: a lamb in a meadow, the lamb selected"><img src="static/img/edit/lamb-subject.png" alt="">
+          </div>
+        </figure>
+        <figure class="etile" data-group="subject">
+          <figcaption>Delete</figcaption>
+          <div class="eimg"><img src="static/img/edit/lamb-delete.jpg" alt="Delete: the lamb removed"></div>
+        </figure>
+        <figure class="etile" data-group="subject">
+          <figcaption>New background</figcaption>
+          <div class="eimg"><img src="static/img/edit/lamb-bg-rocky-coast.jpg"
+              alt="New background: the lamb on a rocky coast"></div>
+        </figure>
         <a class="ehead g2 eyebrow" href="#painting">Zero-shot layout control</a>
-        <figure class="etile" data-group="layout"><figcaption></figcaption><div class="eimg"><img src="static/img/layout/waterfall-width-2.jpg" data-full="static/img/layout/waterfall-width-2-with-map.jpg" alt="A waterfall following painted map 3 of 7"><img class="map" src="static/img/layout/waterfall-width-2-map.png" alt=""></div></figure>
-        <figure class="etile" data-group="layout"><figcaption></figcaption><div class="eimg"><img src="static/img/layout/waterfall-width-4.jpg" data-full="static/img/layout/waterfall-width-4-with-map.jpg" alt="A waterfall following painted map 5 of 7"><img class="map" src="static/img/layout/waterfall-width-4-map.png" alt=""></div></figure>
-        <figure class="etile" data-group="layout"><figcaption></figcaption><div class="eimg"><img src="static/img/layout/waterfall-width-6.jpg" data-full="static/img/layout/waterfall-width-6-with-map.jpg" alt="A waterfall following painted map 7 of 7"><img class="map" src="static/img/layout/waterfall-width-6-map.png" alt=""></div></figure>
+        <figure class="etile" data-group="layout">
+          <figcaption></figcaption>
+          <div class="eimg"><img src="static/img/layout/waterfall-width-2.jpg"
+              data-full="static/img/layout/waterfall-width-2-with-map.jpg"
+              alt="A waterfall following painted map 3 of 7"><img class="map"
+              src="static/img/layout/waterfall-width-2-map.png" alt=""></div>
+        </figure>
+        <figure class="etile" data-group="layout">
+          <figcaption></figcaption>
+          <div class="eimg"><img src="static/img/layout/waterfall-width-4.jpg"
+              data-full="static/img/layout/waterfall-width-4-with-map.jpg"
+              alt="A waterfall following painted map 5 of 7"><img class="map"
+              src="static/img/layout/waterfall-width-4-map.png" alt=""></div>
+        </figure>
+        <figure class="etile" data-group="layout">
+          <figcaption></figcaption>
+          <div class="eimg"><img src="static/img/layout/waterfall-width-6.jpg"
+              data-full="static/img/layout/waterfall-width-6-with-map.jpg"
+              alt="A waterfall following painted map 7 of 7"><img class="map"
+              src="static/img/layout/waterfall-width-6-map.png" alt=""></div>
+        </figure>
         <a class="ehead g3 eyebrow" href="#finetune">Fine-tuned editing</a>
-        <figure class="etile" data-group="instruct"><figcaption>Input</figcaption><div class="eimg"><img src="static/img/controls/village-street-input.jpg" alt="Input: a village street"></div></figure>
-        <figure class="etile" data-group="instruct"><figcaption class="q">&ldquo;Make it winter &hellip;&rdquo;</figcaption><div class="eimg"><img src="static/img/controls/village-street-instruction-out.jpg" alt="&ldquo;Make it winter with snow covering everything.&rdquo;"></div></figure>
+        <figure class="etile" data-group="instruct">
+          <figcaption>Input</figcaption>
+          <div class="eimg"><img src="static/img/controls/village-street-input.jpg" alt="Input: a village street"></div>
+        </figure>
+        <figure class="etile" data-group="instruct">
+          <figcaption class="q">&ldquo;Make it winter &hellip;&rdquo;</figcaption>
+          <div class="eimg"><img src="static/img/controls/village-street-instruction-out.jpg"
+              alt="&ldquo;Make it winter with snow covering everything.&rdquo;"></div>
+        </figure>
       </div>
     </div>
   </section>
 
   <main class="main">
 
-  <aside class="toc-rail">
-    <nav class="toc" aria-label="Contents">
-      <span class="eyebrow">Contents</span>
-      <ol>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#fix">Why does one step blur?</a></li>
-        <li><a href="#results">One step, from scratch</a></li>
-        <li><a href="#editing">Zero-shot editing</a></li>
-        <li><a href="#painting">Zero-shot layout control</a></li>
-        <li><a href="#finetune">Fine-tuned editing and control</a></li>
-        <li><a href="#interp">Walks on the sphere</a></li>
-      </ol>
-    </nav>
-  </aside>
+    <aside class="toc-rail">
+      <nav class="toc" aria-label="Contents">
+        <span class="eyebrow">Contents</span>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#fix">Why does one step blur?</a></li>
+          <li><a href="#results">One step, from scratch</a></li>
+          <li><a href="#editing">Zero-shot editing</a></li>
+          <li><a href="#painting">Zero-shot layout control</a></li>
+          <li><a href="#finetune">Fine-tuned editing and control</a></li>
+          <li><a href="#interp">Walks on the sphere</a></li>
+        </ol>
+      </nav>
+    </aside>
 
-  <section class="sec" id="overview">
-    <div class="wrap">
-      <div class="col">
-        <h2>Overview</h2>
-        <p>
-          One-step text-to-image generators are usually distilled or fine-tuned from a pretrained multi-step diffusion
-          model, as training one from scratch remains hard. <a href="https://arxiv.org/abs/2602.15030" target="_blank" rel="noopener">Sphere encoders</a>
-          are an emerging alternative to diffusion that natively support fast, one-step generation.
-        </p>
-        <p>
-          <strong>S3</strong> extends sphere encoders to text-to-image generation, in the latent space of a frozen visual encoder.
-          Our <a href="#fix">self-compression loss</a> trains the one-step prediction toward the model's own
-          few-step generation from the same starting point.
-        </p>
-        <p>
-          Because it works on dense visual latents, the same model also <a href="#editing">edits images</a> and
-          <a href="#painting">follows painted layouts</a> zero-shot, each in one forward pass with no inversion.
-          <a href="#interp">Interpolating between captions or latents</a> on the sphere gives a smooth walk of coherent images. Brief
-          fine-tuning adds <a href="#finetune">inpainting, outpainting, spatial control and instruction-based
-          editing</a>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="fix">
-    <div class="wrap">
-      <div class="col">
-        <h2>Why does one step blur?</h2>
-        <p>
-          At the highest noise levels, a perturbed latent retains little information about its source image, leaving
-          the caption as the main cue. Since many images may fit the same caption and noisy latent, regressing onto the
-          fixed training image makes the model output an over-smoothed average of them.
-        </p>
-      </div>
-
-      <figure class="fig">
-        <picture>
-          <source media="(max-width: 600px)" srcset="static/img/method/self-compression-narrow.svg" width="773" height="838">
-          <img class="native-fig zoomable" src="static/img/method/self-compression.svg" width="1086" height="902"
-            alt="Self-compression on the sphere: one step from either high-noise view lies between the two modes, while four steps from each view commit to one mode." loading="lazy">
-        </picture>
-        <figcaption>
-          <strong>Self-compression on the sphere.</strong> For illustration, two draws of high noise turn a training latent
-          <span class="math"><i>v</i></span> (bottom) into two distant views. One step from either view lies between the
-          two modes, while four steps from each view commit to one mode.
-          <span class="math">&#8466;<sub>self</sub></span> trains each one-step output toward its own four-step result.
-        </figcaption>
-      </figure>
-
-      <div class="col">
-        <p>
-          We therefore split supervision by noise level: low-noise latents are anchored to the real images that
-          produced them, while high-noise latents use a target generated by the model. Our
-          <strong>self-compression loss</strong> trains each high-noise prediction toward the model's own few-step
-          generation from the same starting latent, compressing its sampler into one step during training.
-        </p>
-      </div>
-
-      <figure class="fig">
-        <div class="ablation" id="ablation">
-          <span></span>
-          <div class="abl-h"><span class="m">&#8466;<sub>lat</sub></span><span class="st">1 step</span></div>
-          <div class="abl-h"><span class="m">&#8466;<sub>lat</sub> + &#8466;<span class="ss"><sup>rec</sup><sub>pix</sub></span></span><span class="st">1 step</span></div>
-          <div class="abl-h"><span class="m">&#8466;<sub>lat</sub> + &#8466;<span class="ss"><sup>rec</sup><sub>pix</sub></span></span><span class="st many">4 steps</span></div>
-          <span class="abl-div" aria-hidden="true"></span>
-          <div class="abl-h"><span class="m">&#8466;<sub>lat</sub> + &#8466;<span class="ss"><sup>rec</sup><sub>pix</sub></span> + &#8466;<sub>self</sub></span><span class="st">1 step</span></div>
-
-          <span class="abl-row" data-row="apple" data-zoom="0.49 0.22">a red apple</span>
-          <div class="abl-cell" data-row="apple"><img src="static/img/method/ablation/apple-latent-loss.png" width="512" height="512" alt="a red apple, latent loss, 1 step" loading="lazy"></div>
-          <div class="abl-cell" data-row="apple"><img src="static/img/method/ablation/apple-pixel-loss.png" width="512" height="512" alt="a red apple, latent and pixel loss, 1 step" loading="lazy"></div>
-          <div class="abl-cell many" data-row="apple"><img src="static/img/method/ablation/apple-pixel-loss-4-steps.png" width="512" height="512" alt="a red apple, latent and pixel loss, 4 steps" loading="lazy"></div>
-          <div class="abl-cell" data-row="apple"><img src="static/img/method/ablation/apple-self-compression.png" width="512" height="512" alt="a red apple, with self-compression, 1 step" loading="lazy"></div>
-
-          <span class="abl-row" data-row="corgi" data-zoom="0.39 0.385">a portrait of a corgi</span>
-          <div class="abl-cell" data-row="corgi"><img src="static/img/method/ablation/corgi-latent-loss.png" width="512" height="512" alt="a portrait of a corgi, latent loss, 1 step" loading="lazy"></div>
-          <div class="abl-cell" data-row="corgi"><img src="static/img/method/ablation/corgi-pixel-loss.png" width="512" height="512" alt="a portrait of a corgi, latent and pixel loss, 1 step" loading="lazy"></div>
-          <div class="abl-cell many" data-row="corgi"><img src="static/img/method/ablation/corgi-pixel-loss-4-steps.png" width="512" height="512" alt="a portrait of a corgi, latent and pixel loss, 4 steps" loading="lazy"></div>
-          <div class="abl-cell" data-row="corgi"><img src="static/img/method/ablation/corgi-self-compression.png" width="512" height="512" alt="a portrait of a corgi, with self-compression, 1 step" loading="lazy"></div>
+    <section class="sec" id="overview">
+      <div class="wrap">
+        <div class="col">
+          <h2>Overview</h2>
+          <p>
+            One-step text-to-image generators are usually distilled or fine-tuned from a pretrained multi-step diffusion
+            model, as training one from scratch remains hard. <a href="https://arxiv.org/abs/2602.15030" target="_blank"
+              rel="noopener">Sphere encoders</a>
+            are an emerging alternative to diffusion that natively support fast, one-step generation.
+          </p>
+          <p>
+            <strong>S3</strong> extends sphere encoders to text-to-image generation, in the latent space of a frozen
+            visual encoder.
+            Our <a href="#fix">self-compression loss</a> trains the one-step prediction toward the model's own
+            few-step generation from the same starting point.
+          </p>
+          <p>
+            Because it works on dense visual latents, the same model also <a href="#editing">edits images</a> and
+            <a href="#painting">follows painted layouts</a> zero-shot, each in one forward pass with no inversion.
+            <a href="#interp">Interpolating between captions or latents</a> on the sphere gives a smooth walk of
+            coherent images. Brief
+            fine-tuning adds <a href="#finetune">inpainting, outpainting, spatial control and instruction-based
+              editing</a>.
+          </p>
         </div>
-        <figcaption>
-          <strong>Samples across loss ablations.</strong> The pixel loss adds detail, and self-compression
-          (<span class="math">&#8466;<sub>self</sub></span>) brings the one-step sample close to the 4-step one.
-          The inset in each sample magnifies the boxed region. Click or tap a spot on any sample to move the box there; the rest of its row follows. Double-click to enlarge.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec" id="results">
-    <div class="wrap">
-      <div class="col">
-        <h2>One step, from scratch</h2>
-        <p>
-          We compare S3-L with the other one-step models trained from scratch,
-          <a href="https://arxiv.org/abs/2509.04394" target="_blank" rel="noopener">TiM</a> and the concurrent
-          <a href="https://arxiv.org/abs/2610.20331" target="_blank" rel="noopener">Priming Models</a>, on the same prompts and seeds.
-        </p>
       </div>
+    </section>
 
-      <figure class="fig" id="compare">
-        <div class="panel">
-          <div class="fig-head">
-            <div class="fig-meta">
-              <span class="eyebrow">Prompt <span class="count"></span></span>
-              <span class="label"></span>
+    <section class="sec" id="fix">
+      <div class="wrap">
+        <div class="col">
+          <h2>Why does one step blur?</h2>
+          <p>
+            At the highest noise levels, a perturbed latent retains little information about its source image, leaving
+            the caption as the main cue. Since many images may fit the same caption and noisy latent, regressing onto
+            the
+            fixed training image makes the model output an over-smoothed average of them.
+          </p>
+        </div>
+
+        <figure class="fig">
+          <picture>
+            <source media="(max-width: 600px)" srcset="static/img/method/self-compression-narrow.svg" width="773"
+              height="838">
+            <img class="native-fig zoomable" src="static/img/method/self-compression.svg" width="1086" height="902"
+              alt="Self-compression on the sphere: one step from either high-noise view lies between the two modes, while four steps from each view commit to one mode."
+              loading="lazy">
+          </picture>
+          <figcaption>
+            <strong>Self-compression on the sphere.</strong> For illustration, two draws of high noise turn a training
+            latent
+            <span class="math"><i>v</i></span> (bottom) into two distant views. One step from either view lies between
+            the
+            two modes, while four steps from each view commit to one mode.
+            <span class="math">&#8466;<sub>self</sub></span> trains each one-step output toward its own four-step
+            result.
+          </figcaption>
+        </figure>
+
+        <div class="col">
+          <p>
+            We therefore split supervision by noise level: low-noise latents are anchored to the real images that
+            produced them, while high-noise latents use a target generated by the model. Our
+            <strong>self-compression loss</strong> trains each high-noise prediction toward the model's own few-step
+            generation from the same starting latent, compressing its sampler into one step during training.
+          </p>
+        </div>
+
+        <figure class="fig">
+          <div class="ablation" id="ablation">
+            <span></span>
+            <div class="abl-h"><span class="m">&#8466;<sub>lat</sub></span><span class="st">1 step</span></div>
+            <div class="abl-h"><span class="m">&#8466;<sub>lat</sub> + &#8466;<span
+                  class="ss"><sup>rec</sup><sub>pix</sub></span></span><span class="st">1 step</span></div>
+            <div class="abl-h"><span class="m">&#8466;<sub>lat</sub> + &#8466;<span
+                  class="ss"><sup>rec</sup><sub>pix</sub></span></span><span class="st many">4 steps</span></div>
+            <span class="abl-div" aria-hidden="true"></span>
+            <div class="abl-h"><span class="m">&#8466;<sub>lat</sub> + &#8466;<span
+                  class="ss"><sup>rec</sup><sub>pix</sub></span> + &#8466;<sub>self</sub></span><span class="st">1
+                step</span></div>
+
+            <span class="abl-row" data-row="apple" data-zoom="0.49 0.22">a red apple</span>
+            <div class="abl-cell" data-row="apple"><img src="static/img/method/ablation/apple-latent-loss.png"
+                width="512" height="512" alt="a red apple, latent loss, 1 step" loading="lazy"></div>
+            <div class="abl-cell" data-row="apple"><img src="static/img/method/ablation/apple-pixel-loss.png"
+                width="512" height="512" alt="a red apple, latent and pixel loss, 1 step" loading="lazy"></div>
+            <div class="abl-cell many" data-row="apple"><img
+                src="static/img/method/ablation/apple-pixel-loss-4-steps.png" width="512" height="512"
+                alt="a red apple, latent and pixel loss, 4 steps" loading="lazy"></div>
+            <div class="abl-cell" data-row="apple"><img src="static/img/method/ablation/apple-self-compression.png"
+                width="512" height="512" alt="a red apple, with self-compression, 1 step" loading="lazy"></div>
+
+            <span class="abl-row" data-row="corgi" data-zoom="0.39 0.385">a portrait of a corgi</span>
+            <div class="abl-cell" data-row="corgi"><img src="static/img/method/ablation/corgi-latent-loss.png"
+                width="512" height="512" alt="a portrait of a corgi, latent loss, 1 step" loading="lazy"></div>
+            <div class="abl-cell" data-row="corgi"><img src="static/img/method/ablation/corgi-pixel-loss.png"
+                width="512" height="512" alt="a portrait of a corgi, latent and pixel loss, 1 step" loading="lazy">
             </div>
-            <label class="toggle zoom-toggle"><input type="checkbox" id="compare-zoom" checked> <span>Zoom box</span></label>
-            <div class="zoom-level" role="group" aria-label="Magnification">
-              <button type="button" data-size="0.39">2&times;</button><button type="button" data-size="0.195" class="on">4&times;</button><button type="button" data-size="0.0975">8&times;</button>
-            </div>
-            <div class="fig-nav">
-              <button class="nav prev" type="button" aria-label="Previous prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="nav next" type="button" aria-label="Next prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="abl-cell many" data-row="corgi"><img
+                src="static/img/method/ablation/corgi-pixel-loss-4-steps.png" width="512" height="512"
+                alt="a portrait of a corgi, latent and pixel loss, 4 steps" loading="lazy"></div>
+            <div class="abl-cell" data-row="corgi"><img src="static/img/method/ablation/corgi-self-compression.png"
+                width="512" height="512" alt="a portrait of a corgi, with self-compression, 1 step" loading="lazy">
             </div>
           </div>
-          <p class="prompt"></p>
-          <div class="triple"></div>
-        </div>
-        <figcaption>
-          <strong>Uncurated one-step samples of the models trained from scratch</strong>, each at its native
-          resolution: 512 px for S3-L and Priming, 1024 px for TiM. Click or tap a spot to move the zoom box on all
-          three models at once; pick 2&times;, 4&times; or 8&times; to change its magnification, or untick Zoom box to hide it.
-          Double-click to enlarge, and click a seed below to show that seed large for all three models.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec" id="editing">
-    <div class="wrap">
-      <div class="col">
-        <h2>Zero-shot editing</h2>
-        <p>
-          Because S3 works directly on dense visual latents, it can edit existing images without any training for
-          editing. Each edit builds a canvas from the image's tokens by deleting, moving or rescaling the
-          subject's tokens, or by keeping only the subject for a new background. It then re-noises the canvas and
-          generates in one forward pass.
-        </p>
+          <figcaption>
+            <strong>Samples across loss ablations.</strong> The pixel loss adds detail, and self-compression
+            (<span class="math">&#8466;<sub>self</sub></span>) brings the one-step sample close to the 4-step one.
+            The inset in each sample magnifies the boxed region. Click or tap a spot on any sample to move the box
+            there; the rest of its row follows. Double-click to enlarge.
+          </figcaption>
+        </figure>
       </div>
+    </section>
 
-      <figure class="fig" id="edit">
-        <div class="panel">
-          <div class="fig-head">
-            <div class="fig-meta">
-              <span class="eyebrow">Subject <span class="count"></span></span>
-              <span class="label"></span>
+    <section class="sec" id="results">
+      <div class="wrap">
+        <div class="col">
+          <h2>One step, from scratch</h2>
+          <p>
+            We compare S3-L with the other one-step models trained from scratch,
+            <a href="https://arxiv.org/abs/2509.04394" target="_blank" rel="noopener">TiM</a> and the concurrent
+            <a href="https://arxiv.org/abs/2610.20331" target="_blank" rel="noopener">Priming Models</a>, on the same
+            prompts and seeds.
+          </p>
+        </div>
+
+        <figure class="fig" id="compare">
+          <div class="panel">
+            <div class="fig-head">
+              <div class="fig-meta">
+                <span class="eyebrow">Prompt <span class="count"></span></span>
+                <span class="label"></span>
+              </div>
+              <label class="toggle zoom-toggle"><input type="checkbox" id="compare-zoom" checked> <span>Zoom
+                  box</span></label>
+              <div class="zoom-level" role="group" aria-label="Magnification">
+                <button type="button" data-size="0.39">2&times;</button><button type="button" data-size="0.195"
+                  class="on">4&times;</button><button type="button" data-size="0.0975">8&times;</button>
+              </div>
+              <div class="fig-nav">
+                <button class="nav prev" type="button" aria-label="Previous prompt"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M19 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg></button>
+                <button class="nav next" type="button" aria-label="Next prompt"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg></button>
+              </div>
             </div>
-            <div class="fig-nav">
-              <button class="nav prev" type="button" aria-label="Previous subject"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="nav next" type="button" aria-label="Next subject"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="prompt"></p>
+            <div class="triple"></div>
+          </div>
+          <figcaption>
+            <strong>Uncurated one-step samples of the models trained from scratch</strong>, each at its native
+            resolution: 512 px for S3-L and Priming, 1024 px for TiM. Click or tap a spot to move the zoom box on all
+            three models at once; pick 2&times;, 4&times; or 8&times; to change its magnification, or untick Zoom box to
+            hide it.
+            Double-click to enlarge, and click a seed below to show that seed large for all three models.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" id="editing">
+      <div class="wrap">
+        <div class="col">
+          <h2>Zero-shot editing</h2>
+          <p>
+            Because S3 works directly on dense visual latents, it can edit existing images without any training for
+            editing. Each edit builds a canvas from the image's tokens by deleting, moving or rescaling the
+            subject's tokens, or by keeping only the subject for a new background. It then re-noises the canvas and
+            generates in one forward pass.
+          </p>
+        </div>
+
+        <figure class="fig" id="edit">
+          <div class="panel">
+            <div class="fig-head">
+              <div class="fig-meta">
+                <span class="eyebrow">Subject <span class="count"></span></span>
+                <span class="label"></span>
+              </div>
+              <div class="fig-nav">
+                <button class="nav prev" type="button" aria-label="Previous subject"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M19 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg></button>
+                <button class="nav next" type="button" aria-label="Next subject"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg></button>
+              </div>
+            </div>
+            <div class="bench">
+              <div class="io">
+                <figure>
+                  <div class="frame" id="edit-input"></div>
+                  <figcaption>Input</figcaption>
+                </figure>
+                <figure>
+                  <div class="frame zoomable" id="edit-output"></div>
+                  <figcaption id="edit-output-label"></figcaption>
+                </figure>
+              </div>
+              <div class="side">
+                <span class="eyebrow">Edit</span>
+                <div class="options" role="tablist" aria-label="Edit" id="edit-ops"></div>
+                <label class="toggle"><input type="checkbox" id="edit-mask" checked> <span>Show the selected
+                    subject</span></label>
+              </div>
             </div>
           </div>
-          <div class="bench">
-            <div class="io">
+          <figcaption>
+            <strong>Zero-shot subject editing.</strong> The tinted region marks the selected subject.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" id="painting">
+      <div class="wrap">
+        <div class="col">
+          <h2>Zero-shot layout control</h2>
+          <p>
+            The same model also follows a painted layout, zero-shot. It remaps the tokens of a sample to fit a painted
+            class map and
+            generates again in one step.
+          </p>
+        </div>
+
+        <figure class="fig" id="layout">
+          <div class="panel">
+            <div class="fig-head">
+              <div class="fig-meta">
+                <span class="eyebrow">Example <span class="count"></span></span>
+                <span class="label"></span>
+              </div>
+              <div class="fig-nav">
+                <button class="nav prev" type="button" aria-label="Previous example"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M19 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg></button>
+                <button class="nav next" type="button" aria-label="Next example"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg></button>
+              </div>
+            </div>
+            <p class="prompt"></p>
+            <div class="trio">
               <figure>
-                <div class="frame" id="edit-input"></div>
-                <figcaption>Input</figcaption>
+                <div class="frame map" id="layout-map"></div>
+                <figcaption>Painted map</figcaption>
               </figure>
               <figure>
-                <div class="frame zoomable" id="edit-output"></div>
-                <figcaption id="edit-output-label"></figcaption>
-              </figure>
-            </div>
-            <div class="side">
-              <span class="eyebrow">Edit</span>
-              <div class="options" role="tablist" aria-label="Edit" id="edit-ops"></div>
-              <label class="toggle"><input type="checkbox" id="edit-mask" checked> <span>Show the selected subject</span></label>
-            </div>
-          </div>
-        </div>
-        <figcaption>
-          <strong>Zero-shot subject editing.</strong> The tinted region marks the selected subject.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec" id="painting">
-    <div class="wrap">
-      <div class="col">
-        <h2>Zero-shot layout control</h2>
-        <p>
-          The same model also follows a painted layout, zero-shot. It remaps the tokens of a sample to fit a painted class map and
-          generates again in one step.
-        </p>
-      </div>
-
-      <figure class="fig" id="layout">
-        <div class="panel">
-          <div class="fig-head">
-            <div class="fig-meta">
-              <span class="eyebrow">Example <span class="count"></span></span>
-              <span class="label"></span>
-            </div>
-            <div class="fig-nav">
-              <button class="nav prev" type="button" aria-label="Previous example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="nav next" type="button" aria-label="Next example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            </div>
-          </div>
-          <p class="prompt"></p>
-          <div class="trio">
-            <figure>
-              <div class="frame map" id="layout-map"></div>
-              <figcaption>Painted map</figcaption>
-            </figure>
-            <figure>
-              <div class="frame zoomable" id="layout-out"></div>
-              <figcaption>Output</figcaption>
-            </figure>
-          </div>
-          <div class="slider-row">
-            <button class="play" id="layout-play" type="button" aria-label="Play">
-              <svg viewBox="0 0 24 24" class="i-play" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-              <svg viewBox="0 0 24 24" class="i-pause" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>
-            </button>
-            <input type="range" id="layout-slider" min="0" max="6" step="1" value="0" aria-label="Painted map">
-          </div>
-          <div class="ticks" id="layout-ticks"></div>
-        </div>
-        <figcaption>
-          <strong>Zero-shot layout control.</strong> Each output follows the painted map beside it, which serves as the
-          control signal. Drag the slider to change the map.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec" id="finetune">
-    <div class="wrap">
-      <div class="col">
-        <h2>Fine-tuned editing and control</h2>
-        <p>
-          With brief fine-tuning, a single model handles one-step inpainting, outpainting, spatial control and
-          instruction-based editing.
-        </p>
-      </div>
-
-      <figure class="fig" id="controls">
-        <div class="panel">
-          <div class="fig-head">
-            <div class="fig-meta">
-              <span class="eyebrow">Image <span class="count"></span></span>
-              <span class="label"></span>
-            </div>
-            <div class="fig-nav">
-              <button class="nav prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="nav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            </div>
-          </div>
-          <div class="bench">
-            <div class="io has-canvas">
-              <figure>
-                <div class="frame zoomable" id="controls-src"></div>
-                <figcaption>Source image</figcaption>
-              </figure>
-              <figure>
-                <div class="frame" id="controls-in"></div>
-                <div class="frame instr-card" id="controls-instr" hidden><p></p></div>
-                <figcaption id="controls-in-label"></figcaption>
-              </figure>
-              <figure>
-                <div class="frame zoomable" id="controls-out"></div>
+                <div class="frame zoomable" id="layout-out"></div>
                 <figcaption>Output</figcaption>
               </figure>
             </div>
-            <div class="side">
-              <span class="eyebrow">Control</span>
-              <div class="options" role="tablist" aria-label="Control" id="controls-tasks"></div>
-              <span class="eyebrow" id="controls-kind"></span>
-              <p class="prompt small" id="controls-text"></p>
+            <div class="slider-row">
+              <button class="play" id="layout-play" type="button" aria-label="Play">
+                <svg viewBox="0 0 24 24" class="i-play" aria-hidden="true">
+                  <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+                </svg>
+                <svg viewBox="0 0 24 24" class="i-pause" aria-hidden="true">
+                  <path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor" />
+                </svg>
+              </button>
+              <input type="range" id="layout-slider" min="0" max="6" step="1" value="0" aria-label="Painted map">
             </div>
+            <div class="ticks" id="layout-ticks"></div>
           </div>
-        </div>
-        <figcaption>
-          <strong>Fine-tuned editing and control.</strong> The source image is on the left. Hatched regions mark the content to generate, and the
-          control is a segmentation map or a depth map. The quoted text is the output's caption or the edit
-          instruction.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec" id="interp">
-    <div class="wrap">
-      <div class="col">
-        <h2>Walks on the sphere</h2>
-        <p>
-          A walk moves one input and keeps the rest: the caption, the starting noise or both; an attribute of an existing
-          image; or, with the fine-tuned model, the strength of an edit or the caption under a fixed shape (a depth map). Every
-          image along a walk takes one forward pass.
-        </p>
+          <figcaption>
+            <strong>Zero-shot layout control.</strong> Each output follows the painted map beside it, which serves as
+            the
+            control signal. Drag the slider to change the map.
+          </figcaption>
+        </figure>
       </div>
+    </section>
 
-      <figure class="fig" id="walks">
-        <div class="panel">
-          <div class="walk-modes" id="walk-modes" role="tablist" aria-label="Kind of walk"></div>
-          <div class="walk-stage" id="walk-stage">
-            <div class="walk-globe">
-              <svg class="walk-sphere" id="walk-sphere" viewBox="0 0 560 470" role="group" aria-label="Walks on the sphere; each arc is one walk"></svg>
-              <div class="walk-list" id="walk-list" aria-label="Walks"></div>
-            </div>
-            <div class="walk-card" id="walk-card">
-              <span class="eyebrow" id="walk-kind"></span>
-              <div class="walk-title" id="walk-title"></div>
-              <div class="walk-ends" id="walk-ends"></div>
-              <div class="frame" id="walk-frame"></div>
-              <div class="slider-row">
-                <button class="play" id="walk-play" type="button" aria-label="Play">
-                  <svg viewBox="0 0 24 24" class="i-play" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-                  <svg viewBox="0 0 24 24" class="i-pause" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>
-                </button>
-                <div class="walk-track">
-                  <input type="range" id="walk-slider" min="0" max="1000" step="1" value="0" aria-label="Position along the walk">
-                  <div class="walk-ticks" id="walk-ticks"></div>
-                </div>
-                <span class="walk-readout" id="walk-readout"></span>
+    <section class="sec" id="finetune">
+      <div class="wrap">
+        <div class="col">
+          <h2>Fine-tuned editing and control</h2>
+          <p>
+            With brief fine-tuning, a single model handles one-step inpainting, outpainting, spatial control and
+            instruction-based editing.
+          </p>
+        </div>
+
+        <figure class="fig" id="controls">
+          <div class="panel">
+            <div class="fig-head">
+              <div class="fig-meta">
+                <span class="eyebrow">Image <span class="count"></span></span>
+                <span class="label"></span>
               </div>
-              <p class="walk-status" id="walk-status" aria-live="polite"></p>
+              <div class="fig-nav">
+                <button class="nav prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M19 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg></button>
+                <button class="nav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg></button>
+              </div>
             </div>
-            <svg class="walk-link" id="walk-link" aria-hidden="true"><path></path></svg>
+            <div class="bench">
+              <div class="io has-canvas">
+                <figure>
+                  <div class="frame zoomable" id="controls-src"></div>
+                  <figcaption>Source image</figcaption>
+                </figure>
+                <figure>
+                  <div class="frame" id="controls-in"></div>
+                  <div class="frame instr-card" id="controls-instr" hidden>
+                    <p></p>
+                  </div>
+                  <figcaption id="controls-in-label"></figcaption>
+                </figure>
+                <figure>
+                  <div class="frame zoomable" id="controls-out"></div>
+                  <figcaption>Output</figcaption>
+                </figure>
+              </div>
+              <div class="side">
+                <span class="eyebrow">Control</span>
+                <div class="options" role="tablist" aria-label="Control" id="controls-tasks"></div>
+                <span class="eyebrow" id="controls-kind"></span>
+                <p class="prompt small" id="controls-text"></p>
+              </div>
+            </div>
           </div>
-        </div>
-        <figcaption>
-          <strong>Walks on the sphere.</strong> Pick a kind of walk, then click an arc or a name under the sphere: the
-          walk opens beside it, and the dot shows where on the arc each image sits. Drag the sphere to turn it; press on
-          the open arc and drag to scrub along it. Caption, noise, caption-and-noise and attribute walks use S3-L;
-          edit-strength and shape-control walks use the fine-tuned model. Frames are 512 px, played at 24 frames per second.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
+          <figcaption>
+            <strong>Fine-tuned editing and control.</strong> The source image is on the left. Hatched regions mark the
+            content to generate, and the
+            control is a segmentation map or a depth map. The quoted text is the output's caption or the edit
+            instruction.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-  <section class="sec" id="bibtex">
-    <div class="wrap">
-      <div class="col">
-        <div class="bibtex-head">
-          <h2>BibTeX</h2>
-          <button class="copy" id="copy-bibtex" type="button">Copy</button>
+    <section class="sec" id="interp">
+      <div class="wrap">
+        <div class="col">
+          <h2>Walks on the sphere</h2>
+          <p>
+            A walk moves one input and keeps the rest: the caption, the starting noise or both; an attribute of an
+            existing
+            image; or, with the fine-tuned model, the strength of an edit or the caption under a fixed shape (a depth
+            map). Every
+            image along a walk takes one forward pass.
+          </p>
         </div>
-        <pre id="bibtex-code"><code><span class="bib-type">@article</span>{<span class="bib-key">rawal2026sphere</span>,
+
+        <figure class="fig" id="walks">
+          <div class="panel">
+            <div class="walk-modes" id="walk-modes" role="tablist" aria-label="Kind of walk"></div>
+            <div class="walk-stage" id="walk-stage">
+              <div class="walk-globe">
+                <svg class="walk-sphere" id="walk-sphere" viewBox="0 0 560 470" role="group"
+                  aria-label="Walks on the sphere; each arc is one walk"></svg>
+                <div class="walk-list" id="walk-list" aria-label="Walks"></div>
+              </div>
+              <div class="walk-card" id="walk-card">
+                <span class="eyebrow" id="walk-kind"></span>
+                <div class="walk-title" id="walk-title"></div>
+                <div class="walk-ends" id="walk-ends"></div>
+                <div class="frame" id="walk-frame"></div>
+                <div class="slider-row">
+                  <button class="play" id="walk-play" type="button" aria-label="Play">
+                    <svg viewBox="0 0 24 24" class="i-play" aria-hidden="true">
+                      <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" class="i-pause" aria-hidden="true">
+                      <path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor" />
+                    </svg>
+                  </button>
+                  <div class="walk-track">
+                    <input type="range" id="walk-slider" min="0" max="1000" step="1" value="0"
+                      aria-label="Position along the walk">
+                    <div class="walk-ticks" id="walk-ticks"></div>
+                  </div>
+                  <span class="walk-readout" id="walk-readout"></span>
+                </div>
+                <p class="walk-status" id="walk-status" aria-live="polite"></p>
+              </div>
+              <svg class="walk-link" id="walk-link" aria-hidden="true">
+                <path></path>
+              </svg>
+            </div>
+          </div>
+          <figcaption>
+            <strong>Walks on the sphere.</strong> Pick a kind of walk, then click an arc or a name under the sphere: the
+            walk opens beside it, and the dot shows where on the arc each image sits. Drag the sphere to turn it; press
+            on
+            the open arc and drag to scrub along it. Caption, noise, caption-and-noise and attribute walks use S3-L;
+            edit-strength and shape-control walks use the fine-tuned model. Frames are 512 px, played at 24 frames per
+            second.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" id="bibtex">
+      <div class="wrap">
+        <div class="col">
+          <div class="bibtex-head">
+            <h2>BibTeX</h2>
+            <button class="copy" id="copy-bibtex" type="button">Copy</button>
+          </div>
+          <pre id="bibtex-code"><code><span class="bib-type">@article</span>{<span class="bib-key">rawal2026sphere</span>,
   <span class="bib-field">title</span>={Sphere Encoders for One-Step Text-to-Image Generation},
   <span class="bib-field">author</span>={Rawal, Ruchit and Jia, Menglin and Yue, Kaiyu and Goldstein, Tom},
   <span class="bib-field">journal</span>={arXiv preprint arXiv:2612.06311},
   <span class="bib-field">year</span>={2026}
 }</code></pre>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
   </main>
 
