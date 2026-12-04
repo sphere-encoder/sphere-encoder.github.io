@@ -170,6 +170,13 @@ body {
   margin: 8px 4px;
 }
 
+/* Room for the New badge, which overhangs the right edge into the next button */
+@media screen and (min-width: 481px) {
+  .link-block a.is-followup {
+    margin-right: 14px;
+  }
+}
+
 .dnerf {
   font-variant: small-caps;
 }
