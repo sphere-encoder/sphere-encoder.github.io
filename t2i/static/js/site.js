@@ -88,10 +88,12 @@
     count.textContent = many ? (at + 1) + ' / ' + set.length : '';
   }
   function step(d) { if (set.length > 1) show(at + d); }
+  let openedAt = 0;
   function zoom(src, alt, list, i) {
     set = list && list.length ? list : [{ src, alt }];
     show(list && list.length ? i || 0 : 0);
     box.hidden = false;
+    openedAt = performance.now();
   }
   box.addEventListener('click', e => { if (e.target === boxImg) return; box.hidden = true; boxImg.removeAttribute('src'); });
   boxImg.addEventListener('click', e => { e.stopPropagation(); if (set.length > 1) step(1); else box.click(); });
@@ -110,9 +112,7 @@
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
     else if (Math.abs(dy) > 50) box.click();
   }, { passive: true });
-  const closeOnScroll = () => { if (!box.hidden) box.click(); };
-  window.addEventListener('scroll', closeOnScroll, { passive: true });
-  box.addEventListener('wheel', closeOnScroll, { passive: true });
+  box.addEventListener('wheel', () => { if (!box.hidden && performance.now() - openedAt > 400) box.click(); }, { passive: true });
   document.addEventListener('click', e => {
     const z = e.target.closest('.zoomable');
     if (!z) return;
@@ -591,13 +591,14 @@
     const loaded = {};
     function frames(w) {
       if (loaded[w.slug + w.kind]) return loaded[w.slug + w.kind];
-      const P = { imgs: new Array(w.n), ok: new Array(w.n).fill(false), loaded: 0 };
+      const P = { imgs: new Array(w.n), ok: new Array(w.n).fill(false), loaded: 0, subs: [] };
       loaded[w.slug + w.kind] = P;
       const add = (j, src) => {
         const im = new Image();
         im.decoding = 'async';
         im.onload = () => {
           P.ok[j] = true; P.loaded++;
+          P.subs.forEach(f => f(j));
           if (on && on.w === w) { if (j === frameAt(t) || !drawn) draw(); if (j === 0 || j === w.n - 1) ends2(); progress(); }
         };
         im.onerror = () => { P.failed = true; if (on && on.w === w) progress(); };
@@ -625,7 +626,7 @@
       modes.appendChild(b);
     });
 
-    function setKind(i) {
+    function setKind(i, slug) {
       stop();
       kind = kinds[i];
       modes.querySelectorAll('.walk-mode').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', j === i); });
@@ -634,6 +635,9 @@
       const dirList = [...new Set(walks.map(w => w.direction).filter(Boolean))];
       dirMode = kind.id === 'attribute';
       layer.classList.toggle('dir-mode', dirMode);
+      list.classList.toggle('dirs', dirMode);
+      stage.classList.toggle('dirs', dirMode);
+      let grpEl = list;
       layer.textContent = ''; list.textContent = ''; arcs = []; picks = [];
       layer.classList.remove('fade'); void layer.getBoundingClientRect(); layer.classList.add('fade');
       walks.forEach((w, j) => {
@@ -660,7 +664,8 @@
         grp.addEventListener('mouseleave', () => hl(j, false));
         arcs.push({ w, c, j, grp, hit, back, line, trail, mids, e0, e1, head, lbl, spot: spots[j], pts: [] });
         if (dIdx >= 0 && (j === 0 || walks[j - 1].direction !== w.direction)) {
-          const h = el('span', 'walk-dir', w.direction); h.style.setProperty('--dc', DIR_COLORS[dIdx % DIR_COLORS.length]); list.appendChild(h);
+          grpEl = el('div', 'walk-group'); list.appendChild(grpEl);
+          const h = el('span', 'walk-dir', w.direction); h.style.setProperty('--dc', DIR_COLORS[dIdx % DIR_COLORS.length]); grpEl.appendChild(h);
         }
         const p = el('button', 'walk-pick', dIdx >= 0 && w.base ? w.base[0].toUpperCase() + w.base.slice(1) : w.label);
         p.type = 'button';
@@ -668,7 +673,7 @@
         p.addEventListener('click', () => select(j, true));
         p.addEventListener('mouseenter', () => hl(j, true));
         p.addEventListener('mouseleave', () => hl(j, false));
-        list.appendChild(p); picks.push(p);
+        grpEl.appendChild(p); picks.push(p);
       });
       bundleEls = bundles.map((B, g) => {
         const t2 = svgEl('text', { class: 'bundle-lbl' + (B.base ? ' base-lbl' : ''), 'text-anchor': 'middle' }, layer);
@@ -679,7 +684,7 @@
       halo = svgEl('circle', { r: 12, class: 'halo' }, layer);
       dot = svgEl('circle', { r: 6.5, class: 'dot' }, layer);
       on = null;
-      select(0, true);
+      select(Math.max(0, walks.findIndex(w => w.slug === slug)), true);
     }
 
     function hl(j, v) { arcs[j].grp.classList.toggle('hl', v); picks[j].classList.toggle('hl', v); }
@@ -688,6 +693,7 @@
 
     function ends(w) {
       const box = $('#walk-ends'); box.textContent = '';
+      box.classList.toggle('with-input', !!w.input);
       const q = s => el('span', 'q', s), note = s => el('span', 'note', s);
       const row = (end, label, body) => {
         const r = el('div', 'end-row ' + end);
@@ -703,7 +709,16 @@
       } else if (w.kind === 'noise') {
         row('both', 'Caption', q(w.caption));
         row('none', 'Noise', note('moves ' + points(w.points.length)));
-      } else if (w.kind === 'attribute') { row('first', 'Start', note(w.from)); row('toward', 'Direction', note(DIRECTION_NAMES[w.direction] || w.direction)); }
+      } else if (w.kind === 'attribute') {
+        const body = el('span', 'note');
+        if (w.input) {
+          const im = el('img', 'in-thumb'); im.src = w.input; im.alt = 'Input: ' + w.from.toLowerCase();
+          im.addEventListener('click', () => zoom(w.input, im.alt));
+          body.appendChild(im);
+        }
+        body.append(w.from);
+        row('first', 'Input', body); row('toward', 'Direction', note(DIRECTION_NAMES[w.direction] || w.direction));
+      }
       else if (w.kind === 'edit') {
         row('first', 'Start', q(w.from)); row('last', 'End', q(w.to));
         row('none', 'Image', note('the same input image on every frame'));
@@ -766,7 +781,12 @@
     }
     function ends2() {
       if (!F || !on) return;
-      [[0, 0], [1, on.w.n - 1]].forEach(([k, f]) => { const im = on['img' + k]; if (F.ok[f] && im && !im.getAttribute('href')) im.setAttribute('href', F.imgs[f].src); });
+      [[0, 0], [1, on.w.n - 1]].forEach(([k, f]) => {
+        const im = on['img' + k];
+        if (!im || im.getAttribute('href')) return;
+        if (k === 0 && on.w.input) im.setAttribute('href', on.w.input);
+        else if (F.ok[f]) im.setAttribute('href', F.imgs[f].src);
+      });
     }
     function progress() {
       status.textContent = F && F.failed ? 'Could not load this walk.' : F && F.loaded < on.w.n ? 'Loading frames: ' + Math.floor(100 * F.loaded / on.w.n) + '%' : '';
@@ -953,7 +973,110 @@
       io.observe(root);
     }
 
+    document.addEventListener('walk:open', e => {
+      const { kind: id, slug, at } = e.detail, i = kinds.findIndex(k => k.id === id);
+      if (i < 0) return;
+      if (kind !== kinds[i] || !on || on.w.slug !== slug) setKind(i, slug);
+      if (on && on.w.slug === slug) { setT(at / (on.w.n - 1)); auto(); }
+    });
+
     setKind(0);
+
+    const SYNC = { list: [], T0: 0, loop: 0, SPAN: 6000 };
+    function syncTick(now) {
+      const live = SYNC.list.filter(p => p.auto());
+      if (!live.length) { SYNC.loop = 0; return; }
+      const ph = ((now - SYNC.T0) / SYNC.SPAN) % 2, v = ph <= 1 ? ph : 2 - ph;
+      live.forEach(p => p.put(v));
+      SYNC.loop = requestAnimationFrame(syncTick);
+    }
+    function syncCheck() {
+      const live = SYNC.list.filter(p => p.auto());
+      SYNC.list.forEach(p => p.mark(live.includes(p) && live.every(q => q.ready())));
+      if (SYNC.loop || !live.length || !live.every(p => p.ready())) return;
+      if (!SYNC.T0) SYNC.T0 = performance.now();
+      SYNC.loop = requestAnimationFrame(syncTick);
+    }
+    document.querySelectorAll('#wrow .wplay').forEach(box => {
+      const [id, slug] = box.dataset.walk.split(':'), w = all.find(x => x.kind === id && x.slug === slug);
+      if (!w) return;
+      const cv = $('canvas', box), cx = cv.getContext('2d'), poster = $('.wframe img', box);
+      const range = $('input', box), btn = $('.play', box), read = $('.wread', box);
+      let P = null, tt = still ? 0.5 : 0, d = 1, loop = 0, prev = 0, held = still, seen = false, shown = -1, manual = false;
+      const at = v => Math.round(v * (w.n - 1));
+      function paint() {
+        if (!P) return;
+        let j = at(tt); while (j > 0 && !P.ok[j]) j--;
+        if (!P.ok[j] || j === shown) return;
+        cx.drawImage(P.imgs[j], 0, 0, 512, 512); shown = j; poster.hidden = true;
+      }
+      function put(v) {
+        tt = Math.max(0, Math.min(1, v));
+        range.value = Math.round(tt * 1000);
+        read.textContent = Math.round(100 * at(tt) / (w.n - 1)) + '%';
+        paint();
+      }
+      function halt() { cancelAnimationFrame(loop); loop = 0; btn.classList.remove('on'); btn.setAttribute('aria-label', 'Play'); }
+      function go() {
+        btn.classList.add('on'); btn.setAttribute('aria-label', 'Pause');
+        if (tt >= 1) d = -1; else if (tt <= 0) d = 1;
+        prev = performance.now();
+        const step = now => {
+          const span = (w.n - 1) / 24 * 1000, dt = now - prev; prev = now;
+          let v = tt + d * dt / span;
+          if (P && d > 0 && !P.ok[Math.min(at(v), w.n - 1)]) v = tt;
+          if (v >= 1) { v = 1; d = -1; } else if (v <= 0) { v = 0; d = 1; }
+          put(v);
+          loop = requestAnimationFrame(step);
+        };
+        loop = requestAnimationFrame(step);
+      }
+      const run = () => {
+        if (!manual) return syncCheck();
+        halt(); if (seen && !held && P) go();
+      };
+      SYNC.list.push({
+        auto: () => !manual && !held && seen,
+        ready: () => !!P && P.ok.every(Boolean),
+        put: v => put(v),
+        mark: on => { if (manual) return; btn.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); },
+      });
+      function load() {
+        if (P) return;
+        P = frames(w);
+        P.subs.push(j => { if (j === at(tt) || shown < 0) paint(); if (!loop) run(); });
+        paint(); run();
+      }
+      range.addEventListener('input', () => { manual = true; held = true; halt(); put(range.value / 1000); syncCheck(); });
+      btn.addEventListener('click', () => {
+        const playing = loop || (!manual && btn.classList.contains('on'));
+        manual = true;
+        if (playing) { held = true; halt(); } else { held = false; load(); go(); }
+        syncCheck();
+      });
+      $('.wframe', box).addEventListener('click', () => {
+        if (!P) return;
+        let j = at(tt); while (j > 0 && !P.ok[j]) j--;
+        if (P.ok[j]) zoom(P.imgs[j].src, w.label + ', frame ' + (j + 1) + ' of ' + w.n);
+      });
+      const inp = $('.win img', box);
+      if (inp) inp.addEventListener('click', () => zoom(inp.src, inp.alt));
+      const openHere = e => {
+        e.preventDefault(); manual = true; held = true; halt(); syncCheck();
+        document.dispatchEvent(new CustomEvent('walk:open', { detail: { kind: id, slug, at: at(tt) } }));
+        const target = document.getElementById('interp');
+        if (target) target.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+      };
+      $('.wopen', box).addEventListener('click', openHere);
+      const head = box.previousElementSibling;
+      if (head && head.matches('a.ehead')) head.addEventListener('click', openHere);
+      put(tt);
+      if ('IntersectionObserver' in window) {
+        const near2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { near2.disconnect(); load(); } }, { rootMargin: '400px 0px' });
+        near2.observe(box);
+        new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }, { threshold: 0.3 }).observe(box);
+      } else { seen = true; load(); }
+    });
   })();
 
   // Contents

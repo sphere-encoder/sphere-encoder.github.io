@@ -63,7 +63,7 @@
     </div>
   </section>
 
-  <section aria-label="One-step editing">
+  <section aria-label="One-step editing and walks">
     <div class="wrap">
       <div class="erow" id="erow">
         <a class="ehead g1 eyebrow" href="#editing">Zero-shot subject editing</a>
@@ -115,6 +115,44 @@
           <div class="eimg"><img src="static/img/controls/village-street-instruction-out.jpg"
               alt="&ldquo;Make it winter with snow covering everything.&rdquo;"></div>
         </figure>
+      </div>
+      <div class="erow wrow" id="wrow">
+        <a class="ehead w1 eyebrow" href="#interp">Attribute walk</a>
+        <div class="wplay p1" data-walk="attribute:lamb-to-robot">
+          <div class="wframe"><img src="static/img/walk-teaser/lamb-to-robot-000.webp" alt="The lamb at strength 0"><canvas width="512" height="512" role="img" aria-label="Attribute walk on the lamb, direction robot"></canvas></div>
+          <div class="wside">
+            <div class="wtitle">Lamb, increasingly robotic</div>
+            <div class="win"><img src="static/img/walk-inputs/lamb.jpg" alt="Input: a lamb in a meadow"><span>Moves an existing image along an attribute direction (robot)</span></div>
+            <div class="wctrl">
+              <button class="play" type="button" aria-label="Play">
+                <svg viewBox="0 0 24 24" class="i-play" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+                <svg viewBox="0 0 24 24" class="i-pause" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor" /></svg>
+              </button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Position along the walk"><span class="warrow" aria-hidden="true"></span>
+              <span class="wread">0%</span>
+            </div>
+            <div class="wticks one"><span>robotic</span></div>
+            <a class="wopen" href="#interp">Open on the sphere &rarr;</a>
+          </div>
+        </div>
+        <a class="ehead w2 eyebrow" href="#interp">Caption and noise walk</a>
+        <div class="wplay p2" data-walk="both:owl-ice-piano">
+          <div class="wframe"><img src="static/img/walk-teaser/owl-to-ice-piano-000.webp" alt="Start of the walk: a great horned owl"><canvas width="512" height="512" role="img" aria-label="Caption and noise walk from an owl to a grand piano made of ice"></canvas></div>
+          <div class="wside">
+            <div class="wtitle">Owl to ice piano</div>
+            <p class="wnote">Interpolates the caption and the noise together between two generations</p>
+            <div class="wctrl">
+              <button class="play" type="button" aria-label="Play">
+                <svg viewBox="0 0 24 24" class="i-play" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+                <svg viewBox="0 0 24 24" class="i-pause" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor" /></svg>
+              </button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Position along the walk">
+              <span class="wread">0%</span>
+            </div>
+            <div class="wticks"><span>owl</span><span>ice piano</span></div>
+            <a class="wopen" href="#interp">Open on the sphere &rarr;</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -496,11 +534,9 @@
         <div class="col">
           <h2>Walks on the sphere</h2>
           <p>
-            A walk moves one input and keeps the rest: the caption, the starting noise or both; an attribute of an
-            existing
-            image; or, with the fine-tuned model, the strength of an edit or the caption under a fixed shape (a depth
-            map). Every
-            image along a walk takes one forward pass.
+            A walk moves the caption, the starting noise or both, or shifts an attribute of an existing image, and keeps
+            everything else fixed. With the fine-tuned model, it can also vary the strength of an edit or the caption
+            under a fixed shape (a depth map). Every image along a walk takes one forward pass.
           </p>
         </div>
 
