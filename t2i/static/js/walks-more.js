@@ -2,6 +2,26 @@ window.SITE_WALKS = window.SITE_WALKS || {};
 Object.assign(window.SITE_WALKS, {
  "attribute": [
   {
+   "slug": "lamb-to-robot",
+   "label": "Lamb → robot",
+   "direction": "robot",
+   "base": "lamb",
+   "n": 101,
+   "ticks": [
+    {
+     "at": 0,
+     "label": "strength 0"
+    },
+    {
+     "at": 100,
+     "label": "strength 1.0"
+    }
+   ],
+   "from": "Lamb",
+   "input": "static/img/walk-inputs/lamb.jpg",
+   "dir": "static/img/walks/attribute/lamb-to-robot/"
+  },
+  {
    "slug": "dog-to-robot",
    "label": "Dog → robot",
    "direction": "robot",
@@ -10,14 +30,15 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Dog",
+   "input": "static/img/walk-inputs/dog.jpg",
    "dir": "static/img/walks/attribute/dog-to-robot/"
   },
   {
@@ -29,14 +50,15 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Cow",
+   "input": "static/img/walk-inputs/cow.jpg",
    "dir": "static/img/walks/attribute/cow-to-robot/"
   },
   {
@@ -48,34 +70,36 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Fox",
+   "input": "static/img/walk-inputs/fox.jpg",
    "dir": "static/img/walks/attribute/fox-to-robot/"
   },
   {
-   "slug": "lamb-to-robot",
-   "label": "Lamb → robot",
-   "direction": "robot",
+   "slug": "lamb-to-origami",
+   "label": "Lamb → origami",
+   "direction": "origami",
    "base": "lamb",
    "n": 101,
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Lamb",
-   "dir": "static/img/walks/attribute/lamb-to-robot/"
+   "input": "static/img/walk-inputs/lamb.jpg",
+   "dir": "static/img/walks/attribute/lamb-to-origami/"
   },
   {
    "slug": "dog-to-origami",
@@ -86,14 +110,15 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Dog",
+   "input": "static/img/walk-inputs/dog.jpg",
    "dir": "static/img/walks/attribute/dog-to-origami/"
   },
   {
@@ -105,14 +130,15 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Cow",
+   "input": "static/img/walk-inputs/cow.jpg",
    "dir": "static/img/walks/attribute/cow-to-origami/"
   },
   {
@@ -124,34 +150,36 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Fox",
+   "input": "static/img/walk-inputs/fox.jpg",
    "dir": "static/img/walks/attribute/fox-to-origami/"
   },
   {
-   "slug": "lamb-to-origami",
-   "label": "Lamb → origami",
-   "direction": "origami",
+   "slug": "lamb-to-bronze",
+   "label": "Lamb → bronze",
+   "direction": "bronze",
    "base": "lamb",
    "n": 101,
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Lamb",
-   "dir": "static/img/walks/attribute/lamb-to-origami/"
+   "input": "static/img/walk-inputs/lamb.jpg",
+   "dir": "static/img/walks/attribute/lamb-to-bronze/"
   },
   {
    "slug": "dog-to-bronze",
@@ -162,14 +190,15 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Dog",
+   "input": "static/img/walk-inputs/dog.jpg",
    "dir": "static/img/walks/attribute/dog-to-bronze/"
   },
   {
@@ -181,14 +210,15 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Cow",
+   "input": "static/img/walk-inputs/cow.jpg",
    "dir": "static/img/walks/attribute/cow-to-bronze/"
   },
   {
@@ -200,34 +230,36 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Fox",
+   "input": "static/img/walk-inputs/fox.jpg",
    "dir": "static/img/walks/attribute/fox-to-bronze/"
   },
   {
-   "slug": "lamb-to-bronze",
-   "label": "Lamb → bronze",
-   "direction": "bronze",
+   "slug": "lamb-to-plush",
+   "label": "Lamb → plush",
+   "direction": "plush",
    "base": "lamb",
    "n": 101,
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Lamb",
-   "dir": "static/img/walks/attribute/lamb-to-bronze/"
+   "input": "static/img/walk-inputs/lamb.jpg",
+   "dir": "static/img/walks/attribute/lamb-to-plush/"
   },
   {
    "slug": "dog-to-plush",
@@ -238,14 +270,15 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Dog",
+   "input": "static/img/walk-inputs/dog.jpg",
    "dir": "static/img/walks/attribute/dog-to-plush/"
   },
   {
@@ -257,14 +290,15 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Cow",
+   "input": "static/img/walk-inputs/cow.jpg",
    "dir": "static/img/walks/attribute/cow-to-plush/"
   },
   {
@@ -276,34 +310,36 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Fox",
+   "input": "static/img/walk-inputs/fox.jpg",
    "dir": "static/img/walks/attribute/fox-to-plush/"
   },
   {
-   "slug": "lamb-to-plush",
-   "label": "Lamb → plush",
-   "direction": "plush",
+   "slug": "lamb-to-impressionist",
+   "label": "Lamb → impressionist",
+   "direction": "impressionist",
    "base": "lamb",
    "n": 101,
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Lamb",
-   "dir": "static/img/walks/attribute/lamb-to-plush/"
+   "input": "static/img/walk-inputs/lamb.jpg",
+   "dir": "static/img/walks/attribute/lamb-to-impressionist/"
   },
   {
    "slug": "dog-to-impressionist",
@@ -314,14 +350,15 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Dog",
+   "input": "static/img/walk-inputs/dog.jpg",
    "dir": "static/img/walks/attribute/dog-to-impressionist/"
   },
   {
@@ -333,14 +370,15 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Cow",
+   "input": "static/img/walk-inputs/cow.jpg",
    "dir": "static/img/walks/attribute/cow-to-impressionist/"
   },
   {
@@ -352,34 +390,16 @@ Object.assign(window.SITE_WALKS, {
    "ticks": [
     {
      "at": 0,
-     "label": "input"
+     "label": "strength 0"
     },
     {
      "at": 100,
-     "label": "strength 1"
+     "label": "strength 1.0"
     }
    ],
    "from": "Fox",
+   "input": "static/img/walk-inputs/fox.jpg",
    "dir": "static/img/walks/attribute/fox-to-impressionist/"
-  },
-  {
-   "slug": "lamb-to-impressionist",
-   "label": "Lamb → impressionist",
-   "direction": "impressionist",
-   "base": "lamb",
-   "n": 101,
-   "ticks": [
-    {
-     "at": 0,
-     "label": "input"
-    },
-    {
-     "at": 100,
-     "label": "strength 1"
-    }
-   ],
-   "from": "Lamb",
-   "dir": "static/img/walks/attribute/lamb-to-impressionist/"
   }
  ],
  "edit": [
