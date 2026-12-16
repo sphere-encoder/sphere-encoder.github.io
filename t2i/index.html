@@ -45,8 +45,6 @@
             <li><a href="https://www.alphaxiv.org/abs/2612.06311" target="_blank" rel="noopener">alphaXiv <span
                   aria-hidden="true">&nearr;</span></a></li>
             <li><span class="soon">Code <span>(coming soon)</span></span></li>
-            <li><a href="https://huggingface.co/tomg-group-umd/sphere-t2i" target="_blank" rel="noopener">Hugging Face
-                <span aria-hidden="true">&nearr;</span></a></li>
           </ul>
         </div>
       </div>
@@ -123,6 +121,19 @@
           <div class="wside">
             <div class="wtitle">Lamb, increasingly robotic</div>
             <div class="win"><img src="static/img/walk-inputs/lamb.jpg" alt="Input: a lamb in a meadow"><span>Moves an existing image along an attribute direction (robot)</span></div>
+            <div class="wswitch" role="group" aria-label="Choose an attribute direction">
+              <button type="button" class="on" data-walk="attribute:lamb-to-robot" data-title="Lamb, increasingly robotic"
+                data-note="Moves an existing image along an attribute direction (robot)" data-ticks="robotic">robot</button>
+              <button type="button" data-walk="attribute:lamb-to-plush" data-title="Lamb, increasingly plush"
+                data-note="Moves an existing image along an attribute direction (plush)" data-ticks="plush">plush</button>
+              <button type="button" data-walk="attribute:lamb-to-bronze" data-title="Lamb, increasingly bronze"
+                data-note="Moves an existing image along an attribute direction (bronze)" data-ticks="bronze">bronze</button>
+              <button type="button" data-walk="attribute:lamb-to-origami" data-title="Lamb, increasingly origami"
+                data-note="Moves an existing image along an attribute direction (origami)" data-ticks="origami">origami</button>
+              <button type="button" data-walk="attribute:lamb-to-impressionist" data-title="Lamb, increasingly impressionist"
+                data-note="Moves an existing image along an attribute direction (impressionist painting)"
+                data-ticks="impressionist">impressionist</button>
+            </div>
             <div class="wctrl">
               <button class="play" type="button" aria-label="Play">
                 <svg viewBox="0 0 24 24" class="i-play" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
@@ -141,6 +152,12 @@
           <div class="wside">
             <div class="wtitle">Owl to ice piano</div>
             <p class="wnote">Interpolates the caption and the noise together between two generations</p>
+            <div class="wswitch" role="group" aria-label="Choose a walk">
+              <button type="button" class="on" data-walk="both:owl-ice-piano" data-title="Owl to ice piano"
+                data-ticks="owl|ice piano">ice piano</button>
+              <button type="button" data-walk="both:owl-cat" data-title="Owl to cat portrait"
+                data-ticks="owl|cat">cat portrait</button>
+            </div>
             <div class="wctrl">
               <button class="play" type="button" aria-label="Play">
                 <svg viewBox="0 0 24 24" class="i-play" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>

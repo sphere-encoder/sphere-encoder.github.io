@@ -998,7 +998,7 @@
       SYNC.loop = requestAnimationFrame(syncTick);
     }
     document.querySelectorAll('#wrow .wplay').forEach(box => {
-      const [id, slug] = box.dataset.walk.split(':'), w = all.find(x => x.kind === id && x.slug === slug);
+      let [id, slug] = box.dataset.walk.split(':'), w = all.find(x => x.kind === id && x.slug === slug);
       if (!w) return;
       const cv = $('canvas', box), cx = cv.getContext('2d'), poster = $('.wframe img', box);
       const range = $('input', box), btn = $('.play', box), read = $('.wread', box);
@@ -1041,10 +1041,14 @@
         put: v => put(v),
         mark: on => { if (manual) return; btn.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); },
       });
+      const subbed = new WeakSet();
       function load() {
         if (P) return;
         P = frames(w);
-        P.subs.push(j => { if (j === at(tt) || shown < 0) paint(); if (!loop) run(); });
+        if (!subbed.has(P)) {
+          subbed.add(P);
+          P.subs.push(j => { if (j === at(tt) || shown < 0) paint(); if (!loop) run(); });
+        }
         paint(); run();
       }
       range.addEventListener('input', () => { manual = true; held = true; halt(); put(range.value / 1000); syncCheck(); });
@@ -1070,6 +1074,38 @@
       $('.wopen', box).addEventListener('click', openHere);
       const head = box.previousElementSibling;
       if (head && head.matches('a.ehead')) head.addEventListener('click', openHere);
+      const switches = Array.from(box.querySelectorAll('.wswitch button'));
+      switches.forEach(b => b.addEventListener('click', () => {
+        const [nid, nslug] = b.dataset.walk.split(':');
+        if (nid === id && nslug === slug) return;
+        const next = all.find(x => x.kind === nid && x.slug === nslug);
+        if (!next) return;
+        halt();
+        id = nid; slug = nslug; w = next;
+        box.dataset.walk = b.dataset.walk;
+        P = null; shown = -1;
+        poster.src = w.dir + '000.webp'; poster.hidden = false;
+        const k2 = kinds.find(k => k.id === id);
+        cv.setAttribute('aria-label', (k2 ? k2.title + ': ' : '') + w.label);
+        const title = $('.wtitle', box);
+        if (title && b.dataset.title) title.textContent = b.dataset.title;
+        const note = $('.win span', box);
+        if (note && b.dataset.note) note.textContent = b.dataset.note;
+        const ticks = $('.wticks', box);
+        if (ticks && b.dataset.ticks) {
+          ticks.textContent = '';
+          b.dataset.ticks.split('|').forEach(t2 => {
+            const s = document.createElement('span');
+            s.textContent = t2;
+            ticks.appendChild(s);
+          });
+        }
+        switches.forEach(x => x.classList.toggle('on', x === b));
+        manual = true; held = false; d = 1;
+        put(0);
+        load();
+        syncCheck();
+      }));
       put(tt);
       if ('IntersectionObserver' in window) {
         const near2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { near2.disconnect(); load(); } }, { rootMargin: '400px 0px' });
